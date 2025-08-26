@@ -1,0 +1,15 @@
+.kanban-column {
+  @apply min-h-[450px] bg-white bg-opacity-95 rounded-xl p-5 border-2 border-dashed border-gray-200;
+}
+
+.kanban-card {
+  @apply bg-gradient-to-r from-[var(--body-light)] to-[var(--body-white)] border-l-4 border-[var(--accent-blue)] rounded-lg p-4 mb-4 cursor-move transition-all duration-300;
+}
+
+.kanban-card:hover {
+  @apply translate-y-[-3px] shadow-lg;
+}
+
+.priority {
+  @apply inline-block text-xs font-medium;
+}

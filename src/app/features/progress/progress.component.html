@@ -1,0 +1,31 @@
+<section class="container-fluid">
+  <h2 class="header">Project Progress</h2>
+  <div class="card p-6">
+    <div class="flex flex-wrap gap-4 mb-6">
+      <select [(ngModel)]="filterTeam" class="p-3 w-48">
+        <option value="">Filter by Team</option>
+        <option value="Team Alpha">Team Alpha</option>
+        <option value="Team Beta">Team Beta</option>
+      </select>
+      <select [(ngModel)]="filterPeriod" class="p-3 w-48">
+        <option value="">Filter by Period</option>
+        <option value="Last Week">Last Week</option>
+        <option value="Last Month">Last Month</option>
+      </select>
+      <button (click)="generateReport()" class="btn-primary text-sm">Generate Report</button>
+    </div>
+    <h3 class="text-xl font-semibold text-heading-dark mb-4">Progress Overview</h3>
+    <div *ngFor="let intern of internProgress" class="border-b border-gray-200 py-4">
+      <p class="text-sm font-medium">{{ intern.email }}</p>
+      <div class="flex items-center gap-4">
+        <div class="w-full bg-gray-200 rounded-full h-2.5">
+          <div class="bg-accent-blue h-2.5 rounded-full" [style.width]="intern.completionRate + '%'"></div>
+        </div>
+        <p class="text-sm">{{ intern.completionRate | number:'1.0-0' }}% ({{ intern.completed }}/{{ intern.total }})</p>
+      </div>
+      <p class="text-xs text-neutral-medium mt-2">
+        Upcoming Deadlines: {{ intern.upcomingDeadlines.length ? intern.upcomingDeadlines.join(', ') : 'None' }}
+      </p>
+    </div>
+  </div>
+</section>

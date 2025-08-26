@@ -1,0 +1,21 @@
+<div class="mt-4">
+  <h4 class="text-lg font-semibold text-heading-dark mb-2">Comments</h4>
+  <div *ngIf="successMessage" class="mb-4 p-3 text-sm text-green-700 bg-green-100 rounded-lg" role="alert">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="mb-4 p-3 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
+    {{ errorMessage }}
+  </div>
+  <div *ngFor="let comment of comments" class="comment-card">
+    <p class="text-sm">{{ comment.content }}</p>
+    <p class="text-xs text-neutral-medium">By {{ comment.author }} at {{ comment.timestamp | date:'short' }}</p>
+    <button *ngIf="authService.hasRole('Mentor') || authService.hasRole('Admin')" (click)="deleteComment(comment.id!.toString())" class="text-xs text-red-600 hover:text-red-800">Delete</button>
+  </div>
+  <div class="flex items-start space-x-3 mb-6">
+    <img [src]="userAvatar" alt="Avatar" class="w-8 h-8 rounded-full">
+    <div class="flex-1">
+      <textarea [(ngModel)]="newComment" class="block w-full" placeholder="Type your comment here..."></textarea>
+      <button (click)="postComment()" class="mt-3 btn-primary text-sm">Save</button>
+    </div>
+  </div>
+</div>

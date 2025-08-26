@@ -1,0 +1,7 @@
+main {
+  @apply flex-1 ml-64 p-10 bg-[var(--body-white)] rounded-bl-3xl overflow-y-auto shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] transition-all duration-300 min-h-screen;
+}
+
+main.collapsed {
+  @apply ml-16;
+}

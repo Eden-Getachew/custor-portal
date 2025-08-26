@@ -1,0 +1,70 @@
+aside {
+  @apply w-64 bg-gradient-to-br from-[var(--primary-dark)] via-[var(--gradient-mid)] to-[var(--gradient-end)] text-white flex flex-col p-8 shadow-[4px_0_12px_rgba(0,0,0,0.1)] rounded-tr-3xl rounded-br-3xl fixed top-0 h-full transition-all duration-300 z-30;
+}
+
+aside.collapsed {
+  @apply w-16;
+}
+
+.sidebar-header {
+  @apply flex items-center justify-between mb-8;
+}
+
+.sidebar-logo {
+  @apply text-2xl font-semibold text-[var(--accent-blue)] flex items-center;
+}
+
+.sidebar-toggle {
+  @apply text-white cursor-pointer transition-colors duration-300;
+}
+
+.sidebar-toggle:hover {
+  @apply text-[var(--accent-blue)];
+}
+
+.nav-links a {
+  @apply flex items-center p-3 my-2 text-white text-sm rounded-xl transition-all duration-300;
+}
+
+.nav-links a:hover {
+  @apply bg-white bg-opacity-10 transform translate-x-1;
+}
+
+.nav-links a.active {
+  @apply bg-white bg-opacity-15 text-[var(--accent-blue)];
+}
+
+.nav-links svg {
+  @apply mr-3 w-5 h-5 stroke-[var(--accent-blue)];
+}
+
+.nav-label {
+  @apply inline-block;
+}
+
+aside.collapsed .nav-label {
+  @apply hidden;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  aside {
+    @apply w-16;
+  }
+
+  aside.collapsed {
+    @apply w-64;
+  }
+
+  .nav-label {
+    @apply hidden;
+  }
+
+  aside.collapsed .nav-label {
+    @apply inline-block;
+  }
+
+  .sidebar-toggle {
+    @apply block;
+  }
+}

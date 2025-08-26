@@ -1,0 +1,18 @@
+<section class="container-fluid">
+  <h2 class="header">Admin Dashboard</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="card">
+      <h3 class="text-lg font-semibold text-heading-dark mb-4">Task Progress</h3>
+      <canvas id="task-progress-chart" class="w-full h-64 rounded-lg"></canvas>
+      <p class="text-xs text-neutral-medium mt-3">Completed: {{ taskStats.done }} | Pending: {{ taskStats.todo + taskStats.inProgress + taskStats.inReview }}</p>
+    </div>
+    <div class="card">
+      <h3 class="text-lg font-semibold text-heading-dark mb-4">Recent Files</h3>
+      <ul class="space-y-3">
+        <li *ngFor="let file of recentFiles" class="flex items-center justify-between py-2">
+          <span class="text-sm">{{ file.name }} (v{{ file.version }}) - {{ file.uploadedBy }}, {{ file.timestamp | date:'short' }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

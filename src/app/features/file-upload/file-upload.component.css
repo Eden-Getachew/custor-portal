@@ -1,0 +1,13 @@
+.card {
+  @apply max-w-4xl mx-auto;
+}
+
+.file-error {
+  @apply error-message;
+  color: red;
+  margin-bottom: 10px;
+}
+.file-success {
+  color: green;
+  margin-bottom: 10px;
+}

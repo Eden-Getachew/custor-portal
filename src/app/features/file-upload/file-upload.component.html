@@ -1,0 +1,40 @@
+<section class="container-fluid">
+  <h2 class="header">Document Repository</h2>
+  <div class="card p-8">
+    <div *ngIf="errorMessage" class="file-error">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="file-success">{{ successMessage }}</div>
+    <div class="flex flex-wrap gap-4 mb-6">
+      <input type="number" [(ngModel)]="projectKey" (ngModelChange)="onProjectKeyChange()" placeholder="Enter Project Key" class="p-3 w-48" required>
+      <input type="file" (change)="onFileSelect($event)" accept=".pdf,.docx,.zip" class="p-3 w-64">
+      <select [(ngModel)]="fileType" class="p-3 w-48">
+        <option value="">Select File Type</option>
+        <option value="PDF">PDF</option>
+        <option value="DOCX">DOCX</option>
+        <option value="ZIP">ZIP</option>
+      </select>
+      <button (click)="uploadFile()" [disabled]="!selectedFile || !fileType || !projectKey" class="btn-primary">Upload</button>
+    </div>
+    <h3 class="text-xl font-semibold text-heading-dark mb-4">Version History</h3>
+    <ul class="divide-y divide-gray-200">
+      <li *ngFor="let file of files" class="py-3 flex justify-between items-center">
+        <span class="text-sm">{{ file.name }} (v{{ file.version }}) - {{ file.uploadedBy }}, {{ file.timestamp | date:'short' }}, {{ file.size / 1024 | number:'1.2-2' }} KB</span>
+        <div class="space-x-2">
+          <a (click)="viewVersionHistory(file.name)" class="text-accent-blue hover:text-heading-dark text-sm cursor-pointer">View</a>
+          <a *ngIf="authService.hasRole('Mentor') || authService.hasRole('Admin')" (click)="approveFile(file)" class="text-accent-blue hover:text-heading-dark text-sm cursor-pointer">Approve</a>
+        </div>
+      </li>
+    </ul>
+    <app-comment-thread [taskId]="'file-upload-general'"></app-comment-thread>
+    <!-- Only visible to admins -->
+    <div *ngIf="authService.hasRole('Admin')">
+      <form (ngSubmit)="addUser()">
+        <input [(ngModel)]="newUser.email" name="email" placeholder="Email" required>
+        <input [(ngModel)]="newUser.password" name="password" placeholder="Password" required type="password">
+        <!-- Add role selection if needed -->
+        <button type="submit">Add User</button>
+      </form>
+      <div *ngIf="addUserSuccess">{{ addUserSuccess }}</div>
+      <div *ngIf="addUserError">{{ addUserError }}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="container-fluid">
+  <h2 class="header">Admin Management</h2>
+  <div class="card p-6">
+    <h3 class="text-xl font-semibold text-heading-dark mb-4">Add User</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <input [(ngModel)]="newUser.email" placeholder="Email" type="email" class="block w-full">
+      <select [(ngModel)]="newUser.role" class="block w-full">
+        <option value="Intern">Intern</option>
+        <option value="Mentor">Mentor</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <input [(ngModel)]="newUser.password" placeholder="Password" type="password" class="block w-full">
+    </div>
+    <button (click)="addUser()" class="btn-primary">Add User</button>
+  </div>
+  <div class="card p-6">
+    <h3 class="text-xl font-semibold text-heading-dark mb-4">Team Management</h3>
+    <ul class="space-y-3">
+      <li *ngFor="let user of users" class="flex items-center justify-between py-2">
+        <span class="text-sm">{{ user.email }} - {{ user.role }}</span>
+        <select [(ngModel)]="user.role" (change)="updateRole(user)" class="p-2 rounded w-32 text-sm">
+          <option value="Intern">Intern</option>
+          <option value="Mentor">Mentor</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </li>
+    </ul>
+    <button (click)="updateRoles()" class="mt-4 btn-primary text-sm">Update Roles</button>
+  </div>
+</section>

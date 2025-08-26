@@ -1,0 +1,27 @@
+<div class="min-h-screen flex items-center justify-center bg-[var(--body-light)]">
+  <div class="max-w-md w-full card p-8 mt-0">
+    <h2 class="header text-center">Welcome to Custor Portal</h2>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    <form (ngSubmit)="login()" autocomplete="off">
+      <div class="mb-6">
+        <label for="email" class="block text-sm font-medium mb-2">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" class="block w-full" placeholder="user@custor.com" required>
+      </div>
+      <div class="mb-6">
+        <label for="password" class="block text-sm font-medium mb-2">Password</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" class="block w-full" placeholder="Password" required>
+      </div>
+      <button type="submit" class="w-full btn-primary">Sign In</button>
+      <button type="button" class="block mt-4 text-sm text-accent-blue hover:text-heading-dark w-full text-center" (click)="resetPassword()">Forgot Password?</button>
+    </form>
+    <!-- Password Reset Modal -->
+    <div *ngIf="showResetModal" class="fixed inset-0 bg-neutral-dark bg-opacity-75 flex items-center justify-center z-50">
+      <div class="card p-8 modal max-w-sm w-full">
+        <h3 class="text-xl font-semibold mb-6">Reset Password</h3>
+        <input [(ngModel)]="resetEmail" type="email" class="block w-full mb-4" placeholder="Enter your email">
+        <button (click)="sendResetLink()" class="btn-primary">Send Reset Link</button>
+        <button (click)="closeResetModal()" class="mt-3 text-sm text-neutral-medium hover:text-accent-blue">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
